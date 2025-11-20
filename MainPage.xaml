@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DDs_Cards.MainPage"
+             NavigationPage.HasNavigationBar="false">
+    
+    <Grid RowDefinitions="*,Auto" Padding="20,0,20,20">
+        <ScrollView VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout 
+            x:Name ="CardList"
+            Grid.Row="0">
+            </VerticalStackLayout>
+            
+        </ScrollView>
+        <Button x:Name="AddBtn"
+                Grid.Row="1"
+                Text="+"
+                FontSize="15"
+                HorizontalOptions="End"
+                HeightRequest="10"
+                WidthRequest="10"
+                Clicked="ShowPopup"
+                BorderWidth="10"/>
+    </Grid>
+</ContentPage>
