@@ -4,22 +4,22 @@
              x:Class="DDs_Cards.MainPage"
              NavigationPage.HasNavigationBar="false">
     
-    <Grid RowDefinitions="*,Auto" Padding="20,0,20,20">
+    <Grid Padding="20,0,20,5">
         <ScrollView VerticalScrollBarVisibility="Never">
             <VerticalStackLayout 
-            x:Name ="CardList"
-            Grid.Row="0">
+            x:Name ="CardList">
             </VerticalStackLayout>
             
         </ScrollView>
         <Button x:Name="AddBtn"
-                Grid.Row="1"
                 Text="+"
                 FontSize="15"
                 HorizontalOptions="End"
+                VerticalOptions="End"
                 HeightRequest="10"
                 WidthRequest="10"
                 Clicked="ShowPopup"
+                Margin="5"
                 BorderWidth="10"/>
     </Grid>
 </ContentPage>
