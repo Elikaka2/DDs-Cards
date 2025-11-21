@@ -3,6 +3,7 @@ using CommunityToolkit.Maui.Views;
 using Microsoft.Maui.Controls.Shapes;
 using CommunityToolkit.Maui.Extensions;
 using Microsoft.Maui.Media;
+using System.ComponentModel.Design;
 
 namespace DDs_Cards
 {
@@ -62,7 +63,7 @@ namespace DDs_Cards
                     await SaveToAppFolderAsync(_selectedImagePath);
                     
                     // Добавляем на страницу
-                    _mainPage.AddCard(null, null, textBox.Text, _selectedImage, _selectedImagePath);
+                    _mainPage.AddCard(null, null, textBox.Text.Trim(), _selectedImage, _selectedImagePath);
                     IsEnabled = false;
                     await CloseWithAnimation();
                 })
@@ -81,7 +82,7 @@ namespace DDs_Cards
             };
 
             textBox.TextChanged += (s, e) => {
-                button.IsEnabled = !string.IsNullOrEmpty(e.NewTextValue) ? true : false;
+                button.IsEnabled = !string.IsNullOrWhiteSpace(e.NewTextValue) ? true : false;
             };
 
             Content = new Border
@@ -145,10 +146,26 @@ namespace DDs_Cards
         // Функция выбора изображения из галереи
         public async void OpenGalleryAndGetPhoto(Image PreviewImage) 
         {
-            var result = await MediaPicker.PickPhotoAsync(new MediaPickerOptions
+            string action = await Application.Current.MainPage.DisplayActionSheet(
+                "Что вы хотите сделать?",
+                "Отмена", null,
+                "Сделать фото",
+                "Выбрать из галереи");
+
+            FileResult result = null;
+            
+            if (action == "Сделать фото")
             {
-                Title = "Выберите изображение"
-            });
+                result = await MediaPicker.CapturePhotoAsync();
+            }
+            else if (action == "Выбрать из галереи")
+            {
+                result = await MediaPicker.PickPhotoAsync(new MediaPickerOptions
+                {
+                    Title = "Выберите изображение"
+                });
+            }
+            
             if (result == null) return;
             
             PreviewImage.Source = ImageSource.FromFile(result.FullPath);

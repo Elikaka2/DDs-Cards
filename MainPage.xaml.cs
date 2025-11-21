@@ -62,6 +62,7 @@ namespace DDs_Cards
                 VerticalOptions = LayoutOptions.Start,
             };
 
+            var displayInfo = DeviceDisplay.Current.MainDisplayInfo;
             var cardButton = new ImageButton
             {
                 HeightRequest = 200,
@@ -109,7 +110,12 @@ namespace DDs_Cards
             {
                 var button = s as Button;
                 var cardGrid = button.Parent as Grid;
-                await RemoveCardAsync(card, cardGrid);
+                var isUserAgree = await Application.Current.MainPage.DisplayAlert($"Удалить карту \"{label.Text}\"?",
+                                                                                  "Вы уверены что хотите удалить карту?",
+                                                                                  "Да",
+                                                                                  "Нет");
+               
+                if (isUserAgree) await RemoveCardAsync(card, cardGrid);
             };
 
             var overlay = new BoxView
@@ -165,8 +171,8 @@ namespace DDs_Cards
                 Content = new Border
                 {
                     Stroke = Colors.Transparent,
-                    WidthRequest = displayInfo.Width / displayInfo.Density,
-                    HeightRequest = displayInfo.Height / displayInfo.Density / 2,
+                    WidthRequest = displayInfo.Width / displayInfo.Density+50,
+                    HeightRequest = displayInfo.Height / displayInfo.Density,
                     Content = new Image
                     {
                         Margin = 0,
@@ -174,7 +180,7 @@ namespace DDs_Cards
                         Source = image.Source,
                         HorizontalOptions = LayoutOptions.Fill,
                         VerticalOptions = LayoutOptions.Fill,
-                        Aspect = Aspect.AspectFill
+                        Aspect = Aspect.AspectFit
                     }
                 }
             };
